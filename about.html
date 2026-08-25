@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Green Store Curtains</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { 
+            --primary-color: #4c9865; 
+            --secondary-color: #ffffff; 
+            --body-bg: #ffffff; 
+            --text-color: #000000; 
+            --light-gray: #f7f9fa; 
+            --border-color: #e2e8f0; 
+            --transition: all 0.3s ease; 
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--body-bg); color: var(--text-color); line-height: 1.6; }
+        
+        .top-bar { background-color: var(--light-gray); padding: 8px 5%; display: flex; justify-content: space-between; align-items: center; font-size: 13px; border-bottom: 1px solid var(--border-color); }
+        header { background-color: var(--secondary-color); box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; }
+        .logo-img { height: 45px; width: auto; object-fit: contain; }
+        nav ul { display: flex; list-style: none; gap: 25px; align-items: center; }
+        nav ul li a { text-decoration: none; color: var(--text-color); font-weight: 500; font-size: 14px; transition: var(--transition); }
+        nav ul li a:hover, nav ul li a.active { color: var(--primary-color); }
+        .whatsapp-btn { background-color: #25d366; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+        .hamburger-btn { display: none; font-size: 24px; background: none; border: none; cursor: pointer; color: var(--text-color); }
+        
+        .mobile-nav-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1999; opacity: 0; visibility: hidden; transition: var(--transition); }
+        .mobile-nav-overlay.open { opacity: 1; visibility: visible; }
+        .mobile-nav { position: fixed; top: 0; right: -280px; width: 280px; height: 100%; background: var(--secondary-color); z-index: 2000; box-shadow: -5px 0 15px rgba(0,0,0,0.1); transition: right 0.3s ease; display: flex; flex-direction: column; padding: 20px; }
+        .mobile-nav.open { right: 0; }
+        .mobile-nav-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        .close-menu-btn { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text-color); }
+        .mobile-nav ul { list-style: none; display: flex; flex-direction: column; gap: 15px; margin-bottom: 25px; }
+        .mobile-nav ul li a { text-decoration: none; color: var(--text-color); font-weight: 500; font-size: 15px; display: block; padding-bottom: 5px; border-bottom: 1px solid var(--border-color); }
+
+        /* Hero Section for About Us */
+        .about-hero { background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover; padding: 80px 5%; text-align: center; color: white; margin-bottom: 60px; }
+        .about-hero h1 { font-size: 42px; font-weight: 700; margin-bottom: 15px; }
+        .about-hero p { font-size: 16px; max-width: 700px; margin: 0 auto; color: #f1f5f9; }
+
+        /* Content Sections */
+        .page-section { padding: 0 5%; max-width: 1200px; margin: 0 auto 60px auto; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; margin-bottom: 60px; }
+        .about-grid.reverse { direction: rtl; }
+        .about-grid.reverse .about-text { direction: ltr; }
+        
+        .about-text h3 { font-size: 26px; font-weight: 600; margin-bottom: 15px; color: #111; }
+        .about-text h3 span { color: var(--primary-color); }
+        .about-text p { font-size: 14px; color: #555; margin-bottom: 15px; line-height: 1.7; }
+        .about-img img { width: 100%; border-radius: 12px; object-fit: cover; height: 350px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+
+        /* Features / Why Choose Us Grid Inside About */
+        .features-container { background-color: var(--light-gray); padding: 60px 5%; margin-bottom: 60px; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+        .features-inner { max-width: 1200px; margin: 0 auto; text-align: center; }
+        .features-inner h2 { font-size: 30px; font-weight: 700; margin-bottom: 40px; color: #111; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; }
+        .feature-box { background: white; padding: 30px; border-radius: 10px; border: 1px solid var(--border-color); text-align: left; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
+        .feature-box i { font-size: 28px; color: var(--primary-color); margin-bottom: 15px; }
+        .feature-box h4 { font-size: 18px; font-weight: 600; margin-bottom: 10px; color: #111; }
+        .feature-box p { font-size: 13px; color: #666; line-height: 1.6; }
+
+        /* Footer Styles */
+        footer { background-color: var(--light-gray); border-top: 1px solid var(--border-color); padding: 50px 5% 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; margin-bottom: 40px; }
+        .footer-col h4 { font-size: 16px; font-weight: 600; margin-bottom: 15px; color: #1a1a1a; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a { text-decoration: none; color: var(--text-color); font-size: 14px; transition: var(--transition); }
+        .footer-col ul li a:hover { color: var(--primary-color); padding-left: 5px; }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid var(--border-color); font-size: 13px; color: #666; }
+
+        @media(max-width: 768px) { 
+            nav ul, .whatsapp-btn.desktop-whatsapp { display: none; } 
+            .hamburger-btn { display: block; }
+            .about-grid, .about-grid.reverse { grid-template-columns: 1fr; direction: ltr; }
+            .about-hero h1 { font-size: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div><i class="fa fa-phone"></i> +971-563147542 | <i class="fa fa-envelope"></i> support@greenstore.ae</div>
+        <div>Professional Curtains & Upholstery Solutions</div>
+    </div>
+    
+    <header>
+        <a href="index.html"><img src="logo.png" alt="Logo" class="logo-img" onerror="this.src='https://via.placeholder.com/150x45?text=Green+Store'"></a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="estimate.html">Get Estimate</a></li>
+                <li><a href="visit.html">Book a Free Visit</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+        <a href="https://wa.me/971563147542" target="_blank" class="whatsapp-btn desktop-whatsapp"><i class="fab fa-whatsapp"></i> Whatsapp</a>
+        <button class="hamburger-btn" onclick="toggleMobileMenu()"><i class="fa fa-bars"></i></button>
+    </header>
+
+    <div class="mobile-nav-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
+            <img src="logo.png" alt="Logo" style="height: 35px;" onerror="this.src='https://via.placeholder.com/100x30?text=Green+Store'">
+            <button class="close-menu-btn" onclick="toggleMobileMenu()"><i class="fa fa-times"></i></button>
+        </div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="estimate.html">Get Estimate</a></li>
+            <li><a href="visit.html">Book a Free Visit</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+    </div>
+
+    <!-- About Us Hero Section -->
+    <div class="about-hero">
+        <h1>About Green Store Curtains</h1>
+        <p>Transforming spaces across the UAE with elegant custom-made curtains, blinds, and premium upholstery craftsmanship.</p>
+    </div>
+
+    <!-- Section 1: Who We Are -->
+    <div class="page-section">
+        <div class="about-grid">
+            <div class="about-text">
+                <h3>Crafting Elegant Interiors <span>Across the UAE</span></h3>
+                <p>Green Store has built a strong reputation as a top-tier supplier and installer of modern curtains, blinds, and high-end upholstery solutions.</p>
+                <p>We serve residential and commercial properties throughout Dubai, Sharjah, Ajman, and Abu Dhabi. Our focus is on bringing luxurious fabric collections directly to your doorstep with personalized consultations.</p>
+            </div>
+            <div class="about-img">
+                <img src="https://sarahchambersinteriors.co.uk/wp-content/uploads/2023/11/Crafting-Timeless-Elegance-The-Secrets-to-Achieving-Interiors-That-Last.jpeg" alt="Showroom and Curtains">
+            </div>
+        </div>
+
+        <!-- Section 2: Our Mission & Vision (Reversed Layout with Matching Image) -->
+        <div class="about-grid reverse">
+            <div class="about-text">
+                <h3>Our Mission & <span>Expertise</span></h3>
+                <p>Our mission is to deliver unmatched quality and style tailored to every client's unique aesthetic preference. From minimalist sheer fabrics to complete room-darkening blackout systems, we manage everything from precise measurements to seamless final installations.</p>
+                <p>With years of hands-on experience in interior styling, our experts ensure that your home or office reflects comfort, elegance, and modern luxury.</p>
+            </div>
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80" alt="Interior Styling">
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 3: Why Choose Us Feature Boxes -->
+    <div class="features-container">
+        <div class="features-inner">
+            <h2>Why Choose Green Store?</h2>
+            <div class="features-grid">
+                <div class="feature-box">
+                    <i class="fa fa-medal"></i>
+                    <h4>Premium Quality Fabrics</h4>
+                    <p>We source high-grade materials that guarantee durability, smooth texture, and long-lasting elegance for your windows.</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fa fa-tools"></i>
+                    <h4>Professional Installation</h4>
+                    <p>Our expert technical team handles clean and secure fitting so your curtains and blinds look pristine.</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fa fa-home"></i>
+                    <h4>Free Home Consultation</h4>
+                    <p>We bring product catalogs and accurate fabric samples straight to your door anywhere across the UAE.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <img src="logo.png" alt="Logo" class="logo-img" style="margin-bottom: 12px;" onerror="this.src='https://via.placeholder.com/130x40?text=Green+Store'">
+                <p style="font-size: 13px; color: #666;">Providing high-end custom-made curtains and professional installation services.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Our Services</h4>
+                <ul>
+                    <li><a href="products.html">Sheer Curtains</a></li>
+                    <li><a href="products.html">Blackout Curtains</a></li>
+                    <li><a href="products.html">Zebra Blinds</a></li>
+                    <li><a href="visit.html">Free Consultation</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Get in Touch</h4>
+                <p style="font-size: 13px; color: #666;">Phone: +971-563147542<br>Email: support@greenstore.ae</p>
+            </div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 Green Store Curtains & Upholstery. All rights reserved.</div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu(){
+            document.getElementById('mobileNav').classList.toggle('open');
+            document.getElementById('mobileOverlay').classList.toggle('open');
+        }
+    </script>
+</body>
+</html>

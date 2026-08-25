@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Free Visit - Green Store Curtains</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { 
+            --primary-color: #4c9865; 
+            --secondary-color: #ffffff; 
+            --body-bg: #ffffff; 
+            --text-color: #000000; 
+            --heading-color: #000000; 
+            --light-gray: #f7f9fa; 
+            --border-color: #e2e8f0; 
+            --transition: all 0.3s ease; 
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--body-bg); color: var(--text-color); line-height: 1.6; }
+        
+        .top-bar { background-color: var(--light-gray); padding: 8px 5%; display: flex; justify-content: space-between; align-items: center; font-size: 13px; border-bottom: 1px solid var(--border-color); }
+        header { background-color: var(--secondary-color); box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; }
+        .logo-img { height: 45px; width: auto; object-fit: contain; }
+        nav ul { display: flex; list-style: none; gap: 25px; align-items: center; }
+        nav ul li a { text-decoration: none; color: var(--text-color); font-weight: 500; font-size: 14px; transition: var(--transition); }
+        nav ul li a:hover, nav ul li a.active { color: var(--primary-color); }
+        .whatsapp-btn { background-color: #25d366; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+        .hamburger-btn { display: none; font-size: 24px; background: none; border: none; cursor: pointer; color: var(--text-color); }
+        
+        .mobile-nav-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1999; opacity: 0; visibility: hidden; transition: var(--transition); }
+        .mobile-nav-overlay.open { opacity: 1; visibility: visible; }
+        .mobile-nav { position: fixed; top: 0; right: -280px; width: 280px; height: 100%; background: var(--secondary-color); z-index: 2000; box-shadow: -5px 0 15px rgba(0,0,0,0.1); transition: right 0.3s ease; display: flex; flex-direction: column; padding: 20px; }
+        .mobile-nav.open { right: 0; }
+        .mobile-nav-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        .close-menu-btn { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text-color); }
+        .mobile-nav ul { list-style: none; display: flex; flex-direction: column; gap: 15px; margin-bottom: 25px; }
+        .mobile-nav ul li a { text-decoration: none; color: var(--text-color); font-weight: 500; font-size: 15px; display: block; padding-bottom: 5px; border-bottom: 1px solid var(--border-color); transition: var(--transition); }
+        .mobile-nav ul li a:hover { color: var(--primary-color); }
+
+        /* Booking Section Styles */
+        .page-section { padding: 40px 5%; max-width: 900px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 32px; font-weight: 700; margin-bottom: 30px; color: #1a1a1a; }
+        
+        .booking-label { font-size: 15px; font-weight: 600; margin-bottom: 10px; display: block; color: #333; }
+        
+        /* City Pills */
+        .city-container { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 25px; }
+        .city-btn { padding: 8px 18px; border: 1px solid var(--border-color); border-radius: 20px; background: #fff; font-size: 13px; font-weight: 500; cursor: pointer; transition: var(--transition); color: #444; }
+        .city-btn:hover, .city-btn.active { background-color: var(--primary-color); color: white; border-color: var(--primary-color); }
+
+        /* Row & Column Calendar Box Styles */
+        .calendar-box { background: #fff; border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; margin-bottom: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); max-width: 450px; }
+        .calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-weight: 600; font-size: 16px; color: #222; }
+        .cal-nav-btn { background: none; border: 1px solid var(--border-color); border-radius: 50%; width: 32px; height: 32px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #555; transition: var(--transition); }
+        .cal-nav-btn:hover { background: var(--primary-color); color: white; border-color: var(--primary-color); }
+        
+        .calendar-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 12px; font-weight: 600; color: #888; margin-bottom: 10px; }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+        .cal-day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; border-radius: 8px; cursor: pointer; color: #333; background: #fafafa; border: 1px solid #eee; transition: var(--transition); }
+        .cal-day:hover { background: #f0f0f0; color: var(--primary-color); border-color: var(--primary-color); }
+        .cal-day.empty { background: transparent; border: none; pointer-events: none; }
+        .cal-day.selected { background-color: var(--primary-color) !important; color: white !important; border-color: var(--primary-color) !important; font-weight: 600; }
+
+        /* Time Slots Grid */
+        .slots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 30px; }
+        .slot-btn { padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; background: #fff; font-size: 13px; text-align: center; cursor: pointer; font-weight: 500; color: #444; transition: var(--transition); }
+        .slot-btn:hover, .slot-btn.active { background-color: var(--primary-color); color: white; border-color: var(--primary-color); }
+
+        /* Form Fields Grid */
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group.full-width { grid-column: span 2; }
+        .form-group input, .form-group textarea { width: 100%; padding: 12px 15px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 14px; background: #fff; outline: none; transition: var(--transition); }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(76, 152, 101, 0.1); }
+        
+        /* Confirm Button */
+        .btn-confirm { background-color: #1a1a1a; color: white; padding: 14px 25px; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; width: 180px; display: block; margin-bottom: 10px; transition: var(--transition); }
+        .btn-confirm:hover { background-color: var(--primary-color); }
+        .booking-meta { font-size: 12px; color: #666; margin-top: 5px; }
+
+        /* Footer Styles */
+        footer { background-color: var(--light-gray); border-top: 1px solid var(--border-color); padding: 50px 5% 20px; margin-top: 50px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; margin-bottom: 40px; }
+        .footer-col h4 { font-size: 16px; font-weight: 600; margin-bottom: 15px; color: #1a1a1a; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a { text-decoration: none; color: var(--text-color); font-size: 14px; transition: var(--transition); }
+        .footer-col ul li a:hover { color: var(--primary-color); padding-left: 5px; }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid var(--border-color); font-size: 13px; color: #666; }
+
+        @media(max-width: 768px) { 
+            nav ul, .whatsapp-btn.desktop-whatsapp { display: none; } 
+            .hamburger-btn { display: block; }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group.full-width { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div><i class="fa fa-phone"></i> +971 58 182 6731 | <i class="fa fa-envelope"></i> support@greenstore.ae</div>
+        <div>Professional Curtains & Upholstery Solutions</div>
+    </div>
+    
+    <header>
+        <a href="index.html"><img src="logo.png" alt="Logo" class="logo-img" onerror="this.src='https://via.placeholder.com/150x45?text=Green+Store'"></a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="estimate.html">Get Estimate</a></li>
+                <li><a href="visit.html" class="active">Book a Free Visit</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+        <a href="https://wa.me/971581826731" target="_blank" class="whatsapp-btn desktop-whatsapp"><i class="fab fa-whatsapp"></i> Whatsapp</a>
+        <button class="hamburger-btn" onclick="toggleMobileMenu()"><i class="fa fa-bars"></i></button>
+    </header>
+
+    <div class="mobile-nav-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
+            <img src="logo.png" alt="Logo" style="height: 35px;" onerror="this.src='https://via.placeholder.com/100x30?text=Green+Store'">
+            <button class="close-menu-btn" onclick="toggleMobileMenu()"><i class="fa fa-times"></i></button>
+        </div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="estimate.html">Get Estimate</a></li>
+            <li><a href="visit.html" class="active">Book a Free Visit</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <a href="https://wa.me/971581826731" target="_blank" class="whatsapp-btn" style="justify-content: center;"><i class="fab fa-whatsapp"></i> Whatsapp</a>
+    </div>
+
+    <div class="page-section">
+        <h2 class="section-title">Book a Free Visit</h2>
+        
+        <form onsubmit="event.preventDefault(); alert('Free visit booked successfully!');">
+            <!-- City Selection -->
+            <label class="booking-label">City</label>
+            <div class="city-container">
+                <button type="button" class="city-btn active" onclick="selectCity(this)">Dubai</button>
+                <button type="button" class="city-btn" onclick="selectCity(this)">Abu Dhabi</button>
+                <button type="button" class="city-btn" onclick="selectCity(this)">Sharjah</button>
+                <button type="button" class="city-btn" onclick="selectCity(this)">Ajman</button>
+                <button type="button" class="city-btn" onclick="selectCity(this)">Umm Al Quwain</button>
+            </div>
+
+            <!-- Row & Column Calendar Box -->
+            <label class="booking-label">Select Date For The Visit</label>
+            <div class="calendar-box">
+                <div class="calendar-header">
+                    <button type="button" class="cal-nav-btn" onclick="changeMonth(-1)"><i class="fa fa-chevron-left"></i></button>
+                    <span id="calMonthYear">August 2026</span>
+                    <button type="button" class="cal-nav-btn" onclick="changeMonth(1)"><i class="fa fa-chevron-right"></i></button>
+                </div>
+                <div class="calendar-weekdays">
+                    <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+                </div>
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Rows & Columns generated dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Time Slots -->
+            <label class="booking-label">Time Slot For The Visit</label>
+            <div class="slots-grid">
+                <div class="slot-btn active" onclick="selectSlot(this)">10:00 AM - 11:00 AM</div>
+                <div class="slot-btn" onclick="selectSlot(this)">11:00 AM - 12:00 PM</div>
+                <div class="slot-btn" onclick="selectSlot(this)">12:00 PM - 01:00 PM</div>
+                <div class="slot-btn" onclick="selectSlot(this)">01:00 PM - 02:00 PM</div>
+                <div class="slot-btn" onclick="selectSlot(this)">02:00 PM - 03:00 PM</div>
+                <div class="slot-btn" onclick="selectSlot(this)">03:00 PM - 04:00 PM</div>
+                <div class="slot-btn" onclick="selectSlot(this)">04:00 PM - 05:00 PM</div>
+                <div class="slot-btn" onclick="selectSlot(this)">05:00 PM - 06:00 PM</div>
+                <div class="slot-btn" onclick="selectSlot(this)">06:00 PM - 07:00 PM</div>
+                <div class="slot-btn" onclick="selectSlot(this)">07:00 PM - 08:00 PM</div>
+            </div>
+
+            <!-- Input Fields Grid -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <input type="text" placeholder="First Name*" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" placeholder="Last Name*" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" placeholder="Address*" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email*" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" placeholder="Phone*" required>
+                </div>
+                <div class="form-group">
+                    <input type="number" placeholder="No. of windows*" required>
+                </div>
+                <div class="form-group full-width">
+                    <textarea rows="3" placeholder="Comment (optional)"></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-confirm">Confirm Visit</button>
+            <div class="booking-meta" id="bookingMeta">Selected Date: 2026-08-24 | Selected Time: 10:00 AM - 11:00 AM</div>
+            <div class="booking-meta" style="color: #888; font-size: 11px;">Note: Sunday is off. Same-day booking requires at least 3 hours notice.</div>
+        </form>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col"><img src="logo.png" alt="Logo" class="logo-img" style="margin-bottom: 12px;" onerror="this.src='https://via.placeholder.com/130x40?text=Green+Store'"><p style="font-size: 13px; color: #666;">Providing high-end custom-made curtains and professional installation services.</p></div>
+            <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="products.html">Products</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+            <div class="footer-col"><h4>Our Services</h4><ul><li><a href="products.html">Sheer Curtains</a></li><li><a href="products.html">Blackout Curtains</a></li><li><a href="products.html">Zebra Blinds</a></li><li><a href="visit.html">Free Consultation</a></li></ul></div>
+            <div class="footer-col"><h4>Get in Touch</h4><p style="font-size: 13px; color: #666;">Phone: +971 58 182 6731<br>Email: support@greenstore.ae</p></div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 Green Store Curtains & Upholstery. All rights reserved.</div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu(){
+            document.getElementById('mobileNav').classList.toggle('open');
+            document.getElementById('mobileOverlay').classList.toggle('open');
+        }
+
+        function selectCity(btn) {
+            document.querySelectorAll('.city-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function selectSlot(btn) {
+            document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            updateMeta();
+        }
+
+        // Row and Column Calendar Logic
+        let currentYear = 2026;
+        let currentMonth = 7; // August (0-indexed)
+        let selectedDateStr = "2026-08-24";
+
+        const monthsNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+        function renderCalendar() {
+            const grid = document.getElementById('calendarGrid');
+            const monthYearLabel = document.getElementById('calMonthYear');
+            grid.innerHTML = '';
+
+            monthYearLabel.innerText = `${monthsNames[currentMonth]} ${currentYear}`;
+
+            const firstDayIndex = new Date(currentYear, currentMonth, 1).getDay();
+            const totalDays = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+            // Empty columns layout offset for previous month spacing
+            for (let i = 0; i < firstDayIndex; i++) {
+                const emptyDiv = document.createElement('div');
+                emptyDiv.className = 'cal-day empty';
+                grid.appendChild(emptyDiv);
+            }
+
+            // Days rows & columns layout
+            for (let day = 1; day <= totalDays; day++) {
+                const dayDiv = document.createElement('div');
+                dayDiv.className = 'cal-day';
+                dayDiv.innerText = day;
+
+                let formattedMonth = String(currentMonth + 1).padStart(2, '0');
+                let formattedDay = String(day).padStart(2, '0');
+                let fullDate = `${currentYear}-${formattedMonth}-${formattedDay}`;
+
+                if (fullDate === selectedDateStr) {
+                    dayDiv.classList.add('selected');
+                }
+
+                dayDiv.addEventListener('click', function() {
+                    document.querySelectorAll('.cal-day').forEach(d => d.classList.remove('selected'));
+                    dayDiv.classList.add('selected');
+                    selectedDateStr = fullDate;
+                    updateMeta();
+                });
+
+                grid.appendChild(dayDiv);
+            }
+        }
+
+        function changeMonth(direction) {
+            currentMonth += direction;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            } else if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            renderCalendar();
+        }
+
+        function updateMeta() {
+            const activeSlot = document.querySelector('.slot-btn.active').innerText;
+            document.getElementById('bookingMeta').innerText = `Selected Date: ${selectedDateStr} | Selected Time: ${activeSlot}`;
+        }
+
+        // Initialize Calendar Grid
+        renderCalendar();
+    </script>
+</body>
+</html>

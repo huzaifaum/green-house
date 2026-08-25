@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Estimate & Product Details - Green Store Curtains</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { 
+            --primary-color: #4c9865; 
+            --secondary-color: #ffffff; 
+            --body-bg: #f8fafc; 
+            --text-color: #333333; 
+            --heading-color: #111111; 
+            --light-gray: #f7f9fa; 
+            --border-color: #e2e8f0; 
+            --dark-blue: #1b263b;
+            --btn-orange: #d97757;
+            --transition: all 0.3s ease; 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--body-bg); color: var(--text-color); line-height: 1.6; overflow-x: hidden; }
+
+        .top-bar { background-color: var(--light-gray); padding: 8px 5%; display: flex; justify-content: space-between; align-items: center; font-size: 13px; border-bottom: 1px solid var(--border-color); }
+        header { background-color: var(--secondary-color); box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; }
+        .logo-img { height: 45px; width: auto; object-fit: contain; }
+        
+        nav ul { display: flex; list-style: none; gap: 25px; align-items: center; }
+        nav ul li a { text-decoration: none; color: var(--text-color); font-weight: 500; font-size: 14px; transition: var(--transition); }
+        nav ul li a:hover, nav ul li a.active { color: var(--primary-color); }
+        
+        .whatsapp-btn { background-color: #25d366; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+        
+        /* Hamburger Menu Icon for Mobile */
+        .hamburger-btn { display: none; font-size: 24px; background: none; border: none; cursor: pointer; color: var(--text-color); }
+
+        /* Mobile Slide-out Nav */
+        .mobile-nav-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1999; opacity: 0; visibility: hidden; transition: var(--transition); }
+        .mobile-nav-overlay.open { opacity: 1; visibility: visible; }
+        
+        .mobile-nav { position: fixed; top: 0; right: -280px; width: 280px; height: 100%; background: var(--secondary-color); z-index: 2000; box-shadow: -5px 0 15px rgba(0,0,0,0.1); transition: right 0.3s ease; display: flex; flex-direction: column; padding: 20px; }
+        .mobile-nav.open { right: 0; }
+        .mobile-nav-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        .close-menu-btn { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text-color); }
+        .mobile-nav ul { list-style: none; display: flex; flex-direction: column; gap: 15px; margin-bottom: 25px; }
+        .mobile-nav ul li a { text-decoration: none; color: var(--text-color); font-weight: 500; font-size: 15px; display: block; padding-bottom: 5px; border-bottom: 1px solid var(--border-color); }
+
+        /* Main Estimate Section */
+        .page-section { padding: 30px 5%; max-width: 1200px; margin: 0 auto; }
+        
+        /* Breadcrumbs */
+        .breadcrumbs { font-size: 13px; color: #666; margin-bottom: 20px; }
+        .breadcrumbs a { color: var(--primary-color); text-decoration: none; }
+
+        .estimate-container { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 30px; align-items: start; background: var(--secondary-color); padding: 25px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); border: 1px solid var(--border-color); margin-bottom: 35px; }
+        
+        /* Left Image Preview Gallery */
+        .product-gallery-grid { display: flex; gap: 15px; }
+        .vertical-thumbs { display: flex; flex-direction: column; gap: 10px; }
+        .v-thumb { width: 65px; height: 65px; border-radius: 6px; overflow: hidden; border: 2px solid var(--border-color); cursor: pointer; }
+        .v-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .v-thumb.active { border-color: var(--primary-color); }
+        
+        .preview-img-container { flex: 1; height: 420px; border-radius: 8px; background-size: cover; background-position: center; border: 1px solid var(--border-color); transition: background-image 0.4s ease-in-out; }
+
+        /* Right Form Controls */
+        .estimate-form-area h1 { font-size: 26px; font-weight: 700; color: var(--heading-color); margin-bottom: 8px; }
+        .product-short-desc { font-size: 13px; color: #555; margin-bottom: 12px; line-height: 1.5; }
+        .read-more-link { color: var(--primary-color); font-size: 12px; font-weight: 600; text-decoration: none; display: inline-block; margin-bottom: 15px; }
+        
+        .estimate-form-area h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; color: var(--heading-color); }
+        .dimensions-row { display: flex; gap: 12px; align-items: center; margin-bottom: 15px; }
+        .dim-box { flex: 1; }
+        .dim-box label { display: block; font-size: 11px; color: #666; margin-bottom: 4px; font-weight: 500; }
+        .input-with-unit { position: relative; display: flex; align-items: center; }
+        .input-with-unit input { width: 100%; padding: 8px 35px 8px 10px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; outline: none; background: #fff; color: #000; }
+        .input-with-unit span { position: absolute; right: 10px; font-size: 11px; color: #888; }
+        .multiply-sign { font-weight: 600; color: #666; margin-top: 15px; }
+
+        /* Product Selector Cards */
+        .product-cards-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 15px; }
+        .prod-select-card { border: 2px solid var(--border-color); border-radius: 6px; padding: 5px; text-align: center; cursor: pointer; background: #fff; transition: var(--transition); }
+        .prod-select-card.active { border-color: var(--primary-color); background-color: #f0f7f2; }
+        .prod-select-card img { width: 100%; height: 45px; object-fit: cover; border-radius: 4px; margin-bottom: 3px; }
+        .prod-select-card span { font-size: 10px; font-weight: 600; display: block; color: #333; line-height: 1.1; }
+
+        /* Price Display & Buttons */
+        .price-display { font-size: 22px; font-weight: 700; color: #c0392b; margin-bottom: 12px; }
+        .action-btns { display: flex; flex-direction: column; gap: 8px; }
+        .btn-book-visit { background-color: var(--btn-orange); color: white; padding: 10px; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; width: 100%; cursor: pointer; text-align: center; text-decoration: none; display: block; transition: var(--transition); box-shadow: 0 4px 10px rgba(217,119,87,0.3); }
+        .btn-whatsapp-quote { background-color: var(--primary-color); color: white; padding: 10px; border-radius: 6px; font-size: 13px; font-weight: 600; text-align: center; text-decoration: none; display: block; }
+        .estimate-note { font-size: 10px; color: #777; margin-top: 10px; line-height: 1.4; }
+
+        /* Feature Badges Row */
+        .features-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 35px; }
+        .feature-box { background: white; padding: 18px 10px; text-align: center; border-radius: 8px; border: 1px solid var(--border-color); box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
+        .feature-box i { font-size: 22px; color: #d4a373; margin-bottom: 8px; }
+        .feature-box h4 { font-size: 11px; font-weight: 600; color: #333; line-height: 1.3; }
+
+        /* Pricing Banner Section */
+        .pricing-section-bg { background-color: var(--dark-blue); color: white; text-align: center; padding: 30px 20px; border-radius: 8px; margin-bottom: 35px; }
+        .pricing-section-bg h2 { font-size: 20px; font-weight: 600; margin-bottom: 8px; color: white; }
+        .pricing-section-bg p { font-size: 12px; color: #cbd5e1; max-width: 800px; margin: 0 auto; line-height: 1.6; }
+
+        /* Detailed Content Blocks */
+        .content-box { background: white; padding: 25px; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 25px; }
+        .content-box h2 { font-size: 17px; font-weight: 600; color: #111; margin-bottom: 10px; }
+        .content-box p { font-size: 13px; color: #555; line-height: 1.7; margin-bottom: 10px; }
+        .content-box ul { padding-left: 20px; font-size: 13px; color: #555; margin-bottom: 10px; }
+        .content-box ul li { margin-bottom: 5px; }
+
+        /* Wide Banner Image */
+        .wide-banner-img { width: 100%; height: 240px; background: url('https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat; border-radius: 8px; margin-bottom: 25px; display: flex; align-items: center; justify-content: center; }
+        .wide-banner-text { background: rgba(0,0,0,0.45); width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; border-radius: 8px; text-align: center; padding: 0 15px; }
+        .wide-banner-text h3 { font-size: 20px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 4px; }
+        .wide-banner-text p { font-size: 14px; font-weight: 500; letter-spacing: 1px; }
+
+        /* Small Feature Image Cards Row */
+        .image-cards-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 25px; }
+        .img-card-item { background: white; border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; text-align: center; padding-bottom: 12px; }
+        .img-card-item img { width: 100%; height: 130px; object-fit: cover; margin-bottom: 10px; }
+        .img-card-item h4 { font-size: 12px; font-weight: 600; color: #222; }
+
+        /* Measurement & Installation Section */
+        .measure-section { background: white; border: 1px solid var(--border-color); border-radius: 8px; padding: 25px; margin-bottom: 25px; }
+        .measure-section h2 { font-size: 18px; font-weight: 600; text-align: center; margin-bottom: 10px; }
+        .measure-section p { font-size: 12px; color: #666; text-align: center; max-width: 750px; margin: 0 auto 20px; line-height: 1.5; }
+        .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; text-align: center; }
+        .step-item { border: 1px solid var(--border-color); border-radius: 6px; padding: 15px 10px; background: #fafafa; }
+        .step-item i { font-size: 20px; color: var(--primary-color); margin-bottom: 8px; }
+        .step-item h5 { font-size: 11px; font-weight: 600; color: #333; margin-bottom: 4px; }
+        .step-item p { font-size: 10px; color: #666; margin: 0; }
+
+        /* FAQ Section */
+        .faq-section { background: white; padding: 25px; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 35px; }
+        .faq-section h2 { font-size: 18px; font-weight: 600; margin-bottom: 15px; text-align: center; }
+        .faq-item-container { border-bottom: 1px solid var(--border-color); }
+        .faq-item { padding: 12px 0; font-size: 13px; font-weight: 500; color: #222; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+        .faq-item i { color: #666; font-size: 12px; transition: transform 0.3s ease; }
+        .faq-answer { font-size: 12px; color: #666; padding: 0 0 12px 0; display: none; line-height: 1.5; }
+        .btn-load-faqs { display: block; width: fit-content; margin: 20px auto 0; background: var(--btn-orange); color: white; border: none; padding: 10px 30px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; text-transform: uppercase; }
+
+        /* Related Products Grid */
+        .related-section { margin-bottom: 35px; }
+        .related-section h2 { font-size: 18px; font-weight: 600; text-align: center; margin-bottom: 20px; }
+        .related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 20px; }
+        .related-card { background: white; border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; padding-bottom: 12px; }
+        .related-img { height: 130px; background-size: cover; background-position: center; }
+        .related-content { padding: 10px; }
+        .related-content h4 { font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+        .related-content p { font-size: 11px; color: #666; margin-bottom: 8px; line-height: 1.4; }
+        .related-price { font-size: 11px; font-weight: 700; color: #c0392b; margin-bottom: 8px; }
+        .btn-small { display: block; background: #475569; color: white; text-align: center; padding: 6px; border-radius: 4px; font-size: 11px; text-decoration: none; font-weight: 500; }
+        .btn-view-all { display: block; width: fit-content; margin: 0 auto; background: var(--btn-orange); color: white; border: none; padding: 10px 35px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none; }
+
+        /* Footer */
+        footer { background-color: var(--light-gray); border-top: 1px solid var(--border-color); padding: 50px 5% 20px; margin-top: 40px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; margin-bottom: 40px; }
+        .footer-col h4 { font-size: 15px; font-weight: 600; margin-bottom: 15px; color: var(--heading-color); }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 8px; }
+        .footer-col ul li a { text-decoration: none; color: var(--text-color); font-size: 13px; }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid var(--border-color); font-size: 12px; color: #666; }
+
+        /* Responsive */
+        @media(max-width: 900px) {
+            .estimate-container, .features-row, .image-cards-row, .steps-grid, .related-grid { grid-template-columns: 1fr; }
+            .preview-img-container { height: 300px; }
+            nav ul, .whatsapp-btn.desktop-whatsapp { display: none; }
+            .hamburger-btn { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div><i class="fa fa-phone"></i> +971 58 182 6731 | <i class="fa fa-envelope"></i> support@greenstore.ae</div>
+        <div>Professional Curtains & Upholstery Solutions</div>
+    </div>
+
+    <header>
+        <a href="index.html">
+            <img src="logo.png" alt="Green Store Logo" class="logo-img" onerror="this.src='https://via.placeholder.com/150x45?text=Green+Store'">
+        </a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="estimate.html" class="active">Get Estimate</a></li>
+                <li><a href="visit.html">Book a Free Visit</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+        <a href="https://wa.me/971581826731" target="_blank" class="whatsapp-btn desktop-whatsapp"><i class="fab fa-whatsapp"></i> Whatsapp</a>
+        <button class="hamburger-btn" onclick="toggleMobileMenu()"><i class="fa fa-bars"></i></button>
+    </header>
+
+    <!-- Mobile Slide-out Menu -->
+    <div class="mobile-nav-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
+            <img src="logo.png" alt="Logo" style="height: 35px;" onerror="this.src='https://via.placeholder.com/100x30?text=Green+Store'">
+            <button class="close-menu-btn" onclick="toggleMobileMenu()"><i class="fa fa-times"></i></button>
+        </div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="estimate.html" class="active">Get Estimate</a></li>
+            <li><a href="visit.html">Book a Free Visit</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <a href="https://wa.me/971581826731" target="_blank" class="whatsapp-btn" style="justify-content: center;"><i class="fab fa-whatsapp"></i> Whatsapp</a>
+    </div>
+
+    <!-- Main Estimate & Product Detail Section -->
+    <div class="page-section">
+        <!-- Breadcrumbs -->
+        <div class="breadcrumbs">
+            <a href="index.html">Home</a> > <span id="breadcrumbProduct">Zebra Blinds</span>
+        </div>
+        
+        <div class="estimate-container">
+            <!-- Left Side Dynamic Image Gallery -->
+            <div class="product-gallery-grid">
+                <div class="vertical-thumbs">
+                    <div class="v-thumb active" onclick="changeImage(this, 'https://images.unsplash.com/photo-1615874959474-d6099696cb53?auto=format&fit=crop&w=800&q=80')"><img src="https://images.unsplash.com/photo-1615874959474-d6099696cb53?auto=format&fit=crop&w=200&q=80" alt="thumb"></div>
+                    <div class="v-thumb" onclick="changeImage(this, 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80')"><img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=200&q=80" alt="thumb"></div>
+                    <div class="v-thumb" onclick="changeImage(this, 'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=800&q=80')"><img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=200&q=80" alt="thumb"></div>
+                    <div class="v-thumb" onclick="changeImage(this, 'https://images.unsplash.com/photo-1540518614846-7ede433c4ef0?auto=format&fit=crop&w=800&q=80')"><img src="https://images.unsplash.com/photo-1540518614846-7ede433c4ef0?auto=format&fit=crop&w=200&q=80" alt="thumb"></div>
+                </div>
+                <div class="preview-img-container" id="previewImage" style="background-image: url('https://images.unsplash.com/photo-1615874959474-d6099696cb53?auto=format&fit=crop&w=800&q=80');"></div>
+            </div>
+
+            <!-- Right Side Controls & Calculator -->
+            <div class="estimate-form-area">
+                <h1 id="productTitleMain">Zebra Blinds</h1>
+                <p class="product-short-desc">Custom-made window treatments offering dual-layer light filtering and absolute privacy control for modern interior spaces across UAE.</p>
+                <a href="#detailsBlock" class="read-more-link">See More</a>
+
+                <h3>Size</h3>
+                <div class="dimensions-row">
+                    <div class="dim-box">
+                        <label>Width</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="inputWidth" value="200" oninput="calculateEstimate()">
+                            <span>cm</span>
+                        </div>
+                    </div>
+                    <div class="multiply-sign">×</div>
+                    <div class="dim-box">
+                        <label>Height</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="inputHeight" value="300" oninput="calculateEstimate()">
+                            <span>cm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Product Selector</h3>
+                <div class="product-cards-grid">
+                    <div class="prod-select-card active" onclick="selectProduct(this, 'Zebra Blinds', '350', 'https://images.unsplash.com/photo-1615874959474-d6099696cb53?auto=format&fit=crop&w=800&q=80')">
+                        <img src="https://images.unsplash.com/photo-1615874959474-d6099696cb53?auto=format&fit=crop&w=300&q=80" alt="Zebra">
+                        <span>Zebra Blinds</span>
+                    </div>
+                    <div class="prod-select-card" onclick="selectProduct(this, 'Sheer Curtains', '299', 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80')">
+                        <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=300&q=80" alt="Sheer">
+                        <span>Sheer Curtains</span>
+                    </div>
+                    <div class="prod-select-card" onclick="selectProduct(this, 'Blackout Curtains', '499', 'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=800&q=80')">
+                        <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=300&q=80" alt="Blackout">
+                        <span>Blackout Curtains</span>
+                    </div>
+                    <div class="prod-select-card" onclick="selectProduct(this, 'Roller Blinds', '280', 'https://images.unsplash.com/photo-1540518614846-7ede433c4ef0?auto=format&fit=crop&w=800&q=80')">
+                        <img src="https://images.unsplash.com/photo-1540518614846-7ede433c4ef0?auto=format&fit=crop&w=300&q=80" alt="Roller">
+                        <span>Roller Blinds</span>
+                    </div>
+                </div>
+
+                <!-- Price display -->
+                <div class="price-display" id="priceOutput">AED 350 onwards</div>
+
+                <div class="action-btns">
+                    <a href="visit.html" class="btn-book-visit">BOOK A FREE VISIT</a>
+                    <a href="https://wa.me/971581826731" target="_blank" class="btn-whatsapp-quote"><i class="fab fa-whatsapp"></i> Get Quote via WhatsApp</a>
+                </div>
+                
+                <p class="estimate-note">Estimated price based on dimensions. Final cost may vary depending on exact fabric choice, brackets, and motorization.</p>
+            </div>
+        </div>
+
+        <!-- Feature Badges Row -->
+        <div class="features-row">
+            <div class="feature-box">
+                <i class="fa fa-ruler-combined"></i>
+                <h4>Custom-made to exact measurements</h4>
+            </div>
+            <div class="feature-box">
+                <i class="fa fa-sun"></i>
+                <h4>Dual-feature light filtering</h4>
+            </div>
+            <div class="feature-box">
+                <i class="fa fa-layer-group"></i>
+                <h4>Premium Zebra Fabrics</h4>
+            </div>
+            <div class="feature-box">
+                <i class="fa fa-tools"></i>
+                <h4>Professional & Fast Install</h4>
+            </div>
+        </div>
+
+        <!-- Pricing Heading Section -->
+        <div class="pricing-section-bg">
+            <h2>Zebra Blinds Pricing</h2>
+            <p>Affordable luxury made to fit your windows precisely. Fabric grade, bracket style, and smart motorization options affect the total cost. Book a free home visit for an exact quote tailored to your interior space!</p>
+        </div>
+
+        <!-- Wide Banner Image -->
+        <div class="wide-banner-img">
+            <div class="wide-banner-text">
+                <h3>TRANSFORM YOUR HOME WITH BEAUTIFUL</h3>
+                <p>ZEBRA BLINDS</p>
+            </div>
+        </div>
+
+        <!-- Detailed Content Blocks -->
+        <div class="content-box" id="detailsBlock">
+            <h2>Custom-Made Zebra Blinds for Homes & Offices Across UAE</h2>
+            <p>Our custom window treatments offer a perfect blend of style and practicality. Whether you want complete blackout or gentle light filtering, our extensive range gives you total control over your room's ambience and privacy.</p>
+        </div>
+
+        <div class="content-box">
+            <h2>Smart Light Control with Zebra Blinds</h2>
+            <p>Easily adjust layers or motorized settings to let natural sunlight stream through or block it out completely for total privacy and restful sleep.</p>
+            <p>With smart motorized options, you can operate your blinds remotely, scheduling them to open or close automatically throughout the day.</p>
+        </div>
+
+        <div class="content-box">
+            <h2>Why Choose Zebra Blinds for Your Space in Dubai?</h2>
+            <p>Our window dressings add a contemporary touch to villas, apartments, and corporate offices alike. They are durable, easy to clean, and match any modern interior palette.</p>
+            <p><strong>Key benefits include:</strong></p>
+            <ul>
+                <li>Sleek and modern aesthetic appeal</li>
+                <li>Reduces glare and protects interior furniture from UV rays</li>
+                <li>Available in manual control or motorized smart home integration</li>
+            </ul>
+            <p style="font-size: 11px; color: #777; margin-top: 10px;">Free installation and free measurement services available across all locations in Dubai.</p>
+        </div>
+
+        <!-- 4 Image Cards Row -->
+        <div class="image-cards-row">
+            <div class="img-card-item">
+                <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=400&q=80" alt="Soft & Breathable">
+                <h4>Soft and Breathable</h4>
+            </div>
+            <div class="img-card-item">
+                <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=400&q=80" alt="Wrinkle Free">
+                <h4>Wrinkle Free</h4>
+            </div>
+            <div class="img-card-item">
+                <img src="https://images.unsplash.com/photo-1540518614846-7ede433c4ef0?auto=format&fit=crop&w=400&q=80" alt="Hanging Options">
+                <h4>Hanging Options</h4>
+            </div>
+            <div class="img-card-item">
+                <img src="https://images.unsplash.com/photo-1615874959474-d6099696cb53?auto=format&fit=crop&w=400&q=80" alt="Hanging Options">
+                <h4>Hanging Options</h4>
+            </div>
+        </div>
+
+        <!-- Customization Options Box -->
+        <div class="content-box">
+            <h2>Zebra Blind Customization Options</h2>
+            <p>Tailor your blinds to match your precise aesthetic and functional needs:</p>
+            <ul>
+                <li>Wide array of colored fabrics</li>
+                <li>Manual chain control or motorized operation</li>
+                <li>Cassette color matching your window frames</li>
+                <li>Standard or blackout shade opacity levels</li>
+                <li>Compatible with smart home automation protocols</li>
+            </ul>
+            <p style="font-size: 11px; color: #777; margin-top: 10px;">Our consultants bring full sample books directly to your home during the visit.</p>
+        </div>
+
+        <!-- Measurement & Installation Section -->
+        <div class="measure-section">
+            <h2>Measurement & Installation Services in Dubai</h2>
+            <p>We provide an end-to-end service experience, ensuring accurate measurements and clean professional setup so your blinds operate seamlessly.</p>
+            <div class="steps-grid">
+                <div class="step-item">
+                    <i class="fa fa-calendar-check"></i>
+                    <h5>1. Free Visit</h5>
+                    <p>Schedule a convenient time for us to visit.</p>
+                </div>
+                <div class="step-item">
+                    <i class="fa fa-ruler"></i>
+                    <h5>2. Accurate Fit</h5>
+                    <p>Precise window measurements taken.</p>
+                </div>
+                <div class="step-item">
+                    <i class="fa fa-sliders"></i>
+                    <h5>3. Selection</h5>
+                    <p>Choose fabrics from physical samples.</p>
+                </div>
+                <div class="step-item">
+                    <i class="fa fa-tools"></i>
+                    <h5>4. Installation</h5>
+                    <p>Fast and clean professional setup.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+            <h2>Frequently Asked Questions – Zebra Blinds</h2>
+            
+            <div class="faq-item-container">
+                <div class="faq-item"><span>Are these products custom-made for my windows?</span> <i class="fa fa-chevron-down"></i></div>
+                <div class="faq-answer">Yes, all our window treatments are custom-made according to your exact window measurements, ensuring a flawless fit and premium finish.</div>
+            </div>
+            
+            <div class="faq-item-container">
+                <div class="faq-item"><span>What is the installation process and timeline?</span> <i class="fa fa-chevron-down"></i></div>
+                <div class="faq-answer">Our professional team visits your location, measures the windows, and completes the installation cleanly within 3 to 5 working days.</div>
+            </div>
+            
+            <div class="faq-item-container">
+                <div class="faq-item"><span>Can I motorize my blinds and curtains?</span> <i class="fa fa-chevron-down"></i></div>
+                <div class="faq-answer">Yes, most of our blinds and curtains can be integrated with smart home automation or operated via wireless remote controls.</div>
+            </div>
+            
+            <div class="faq-item-container">
+                <div class="faq-item"><span>Do you offer free home visits across UAE?</span> <i class="fa fa-chevron-down"></i></div>
+                <div class="faq-answer">Yes, we offer free home visits across Dubai and other Emirates with physical samples and measuring services.</div>
+            </div>
+            
+            <div class="faq-item-container">
+                <div class="faq-item"><span>What is the warranty on zebra blinds and hardware?</span> <i class="fa fa-chevron-down"></i></div>
+                <div class="faq-answer">We provide a comprehensive manufacturer warranty covering fabrics, mechanisms, and installation components.</div>
+            </div>
+
+            <button class="btn-load-faqs">LOAD MORE FAQS</button>
+        </div>
+
+        <!-- Related Products Section -->
+        <div class="related-section">
+            <h2>Related Products</h2>
+            <div class="related-grid">
+                <div class="related-card">
+                    <div class="related-img" style="background-image: url('https://images.unsplash.com/photo-1540518614846-7ede433c4ef0?auto=format&fit=crop&w=400&q=80');"></div>
+                    <div class="related-content">
+                        <h4>Motorized Blinds</h4>
+                        <p>Smart remote-controlled window coverings for modern homes.</p>
+                        <div class="related-price">AED 350 onwards</div>
+                        <a href="estimate.html?product=Motorized%20Blinds&price=350&img=https://images.unsplash.com/photo-1540518614846-7ede433c4ef0?auto=format&fit=crop&w=800&q=80" class="btn-small">View Estimate</a>
+                    </div>
+                </div>
+                <div class="related-card">
+                    <div class="related-img" style="background-image: url('https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=400&q=80');"></div>
+                    <div class="related-content">
+                        <h4>Fabric Vertical Blinds</h4>
+                        <p>Vertical soft fabric louvers ideal for large glass sliding doors.</p>
+                        <div class="related-price">AED 299 onwards</div>
+                        <a href="estimate.html?product=Fabric%20Vertical%20Blinds&price=299&img=https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80" class="btn-small">View Estimate</a>
+                    </div>
+                </div>
+                <div class="related-card">
+                    <div class="related-img" style="background-image: url('https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=400&q=80');"></div>
+                    <div class="related-content">
+                        <h4>Roman Blinds Wood</h4>
+                        <p>Classic folded fabric aesthetic combined with premium finishes.</p>
+                        <div class="related-price">AED 450 onwards</div>
+                        <a href="estimate.html?product=Roman%20Blinds%20Wood&price=450&img=https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=800&q=80" class="btn-small">View Estimate</a>
+                    </div>
+                </div>
+                <div class="related-card">
+                    <div class="related-img" style="background-image: url('https://images.unsplash.com/photo-1615874959474-d6099696cb53?auto=format&fit=crop&w=400&q=80');"></div>
+                    <div class="related-content">
+                        <h4>Roller Blinds</h4>
+                        <p>Clean, minimalist sunshade option for offices and living spaces.</p>
+                        <div class="related-price">AED 280 onwards</div>
+                        <a href="estimate.html?product=Roller%20Blinds&price=280&img=https://images.unsplash.com/photo-1615874959474-d6099696cb53?auto=format&fit=crop&w=800&q=80" class="btn-small">View Estimate</a>
+                    </div>
+                </div>
+            </div>
+            <a href="products.html" class="btn-view-all">View All</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <img src="logo.png" alt="Green Store Logo" class="logo-img" style="margin-bottom: 12px;" onerror="this.src='https://via.placeholder.com/130x40?text=Green+Store'">
+                <p style="font-size: 13px; color: #666;">Providing high-end custom-made curtains and professional installation services across UAE.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="estimate.html">Get Estimate</a></li>
+                    <li><a href="visit.html">Book A Free Visit</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Our Services</h4>
+                <ul>
+                    <li><a href="products.html">Sheer Curtains</a></li>
+                    <li><a href="products.html">Blackout Curtains</a></li>
+                    <li><a href="products.html">Zebra Blinds</a></li>
+                    <li><a href="products.html">All Products</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Get in Touch</h4>
+                <p style="font-size: 13px; color: #666;">Phone: +971 58 182 6731<br>Email: support@greenstore.ae<br>Working Hours: 9:00 AM – 9:00 PM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 Green Store Curtains & Upholstery. All rights reserved.</div>
+    </footer>
+
+    <!-- Interactive Script -->
+    <script>
+        let basePriceMultiplier = 350;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const prodName = urlParams.get('product');
+            const prodPrice = urlParams.get('price');
+            const prodImg = urlParams.get('img');
+
+            let matchedCard = null;
+            const cards = document.querySelectorAll('.prod-select-card');
+
+            cards.forEach(card => {
+                const spanText = card.querySelector('span').innerText;
+                if (prodName && spanText.trim().toLowerCase() === prodName.trim().toLowerCase()) {
+                    matchedCard = card;
+                }
+            });
+
+            if (matchedCard) {
+                cards.forEach(c => c.classList.remove('active'));
+                matchedCard.classList.add('active');
+            }
+
+            if (prodImg) {
+                document.getElementById('previewImage').style.backgroundImage = `url('${prodImg}')`;
+            }
+            if (prodPrice) {
+                basePriceMultiplier = parseFloat(prodPrice);
+            }
+            if (prodName) {
+                document.getElementById('productTitleMain').innerText = prodName;
+                document.getElementById('breadcrumbProduct').innerText = prodName;
+            }
+
+            calculateEstimate();
+            initFAQs();
+        });
+
+        function selectProduct(element, productName, basePrice, imageUrl) {
+            document.querySelectorAll('.prod-select-card').forEach(card => card.classList.remove('active'));
+            element.classList.add('active');
+            
+            document.getElementById('previewImage').style.backgroundImage = `url('${imageUrl}')`;
+            document.getElementById('productTitleMain').innerText = productName;
+            document.getElementById('breadcrumbProduct').innerText = productName;
+            
+            basePriceMultiplier = parseFloat(basePrice);
+            calculateEstimate();
+        }
+
+        function changeImage(element, imageUrl) {
+            document.querySelectorAll('.v-thumb').forEach(t => t.classList.remove('active'));
+            element.classList.add('active');
+            document.getElementById('previewImage').style.backgroundImage = `url('${imageUrl}')`;
+        }
+
+        function calculateEstimate() {
+            let width = document.getElementById('inputWidth').value || 1;
+            let height = document.getElementById('inputHeight').value || 1;
+            
+            let calculatedPrice = Math.round((width * height / 20000) * basePriceMultiplier);
+            if(calculatedPrice < 150) calculatedPrice = basePriceMultiplier;
+            
+            document.getElementById('priceOutput').innerText = 'AED ' + calculatedPrice + ' onwards';
+        }
+
+        function toggleMobileMenu() {
+            const mobileNav = document.getElementById('mobileNav');
+            const mobileOverlay = document.getElementById('mobileOverlay');
+            mobileNav.classList.toggle('open');
+            mobileOverlay.classList.toggle('open');
+        }
+
+        function initFAQs() {
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const answer = item.nextElementSibling;
+                    const icon = item.querySelector('i');
+                    
+                    if (answer.style.display === 'block') {
+                        answer.style.display = 'none';
+                        icon.style.transform = 'rotate(0deg)';
+                    } else {
+                        answer.style.display = 'block';
+                        icon.style.transform = 'rotate(180deg)';
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>
